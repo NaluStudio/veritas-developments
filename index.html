@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veritas Developments — Building Landmarks. Shaping Legacies.</title>
+<meta name="description" content="Veritas Developments acquires land, masterplans communities, and delivers landmark residential and commercial destinations across the world.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   VERITAS DEVELOPMENTS — DESIGN SYSTEM
+   Tokens
+   ============================================================ */
+:root{
+  --primary:#1C1E20;
+  --bg:#F4F1EB;
+  --bg-alt:#EDE9E0;
+  --secondary:#73706B;
+  --accent:#9F8560;
+  --text:#2B2B2B;
+  --white:#FFFFFF;
+  --line: rgba(28,30,32,0.14);
+  --line-soft: rgba(28,30,32,0.08);
+
+  --display: 'Cormorant Garamond', serif;
+  --body: 'Inter', sans-serif;
+
+  --max: 1280px;
+  --gutter: clamp(24px, 5vw, 72px);
+  --radius: 20px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+}
+
+body{
+  font-family:var(--body);
+  background:var(--bg);
+  color:var(--text);
+  font-weight:400;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+img{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; cursor:pointer; }
+
+::selection{ background:var(--accent); color:var(--white); }
+
+:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.wrap{
+  max-width:var(--max);
+  margin:0 auto;
+  padding-left:var(--gutter);
+  padding-right:var(--gutter);
+}
+
+.eyebrow{
+  font-family:var(--body);
+  font-size:12px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:500;
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+}
+.eyebrow::before{
+  content:'';
+  width:28px;
+  height:1px;
+  background:var(--accent);
+  display:inline-block;
+}
+
+h1,h2,h3,h4{
+  font-family:var(--display);
+  font-weight:400;
+  color:var(--primary);
+  letter-spacing:0.002em;
+  line-height:1.08;
+}
+
+.section-head h2{
+  font-size:clamp(34px, 4.6vw, 58px);
+  font-weight:400;
+  max-width:14ch;
+}
+.section-head{ margin-bottom:clamp(48px,7vw,96px); }
+
+.lede{
+  font-size:18px;
+  color:var(--secondary);
+  max-width:42ch;
+  font-weight:300;
+  line-height:1.75;
+}
+
+.btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:17px 32px;
+  font-size:13px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  font-weight:500;
+  border-radius: 2px;
+  transition: all .5s var(--ease), box-shadow .5s var(--ease), transform .4s var(--ease);
+  border:1px solid transparent;
+  white-space:nowrap;
+  overflow:hidden;
+}
+.btn-primary{
+  background:var(--primary);
+  color:var(--bg);
+}
+.btn-primary:hover{ background:var(--accent); color:var(--white); transform:translateY(-2px); box-shadow: 0 16px 32px -14px rgba(28,30,32,0.5); }
+.btn-outline{
+  border-color: rgba(28,30,32,0.3);
+  color:var(--primary);
+}
+.btn-outline:hover{ border-color:var(--primary); background:rgba(28,30,32,0.04); transform:translateY(-2px); }
+.btn-outline.on-dark{ border-color:rgba(244,241,235,0.4); color:var(--bg); }
+.btn-outline.on-dark:hover{ border-color:var(--bg); background:rgba(244,241,235,0.1); transform:translateY(-2px); box-shadow: 0 16px 32px -18px rgba(0,0,0,0.5); }
+.btn svg{ width:14px; height:14px; transition: transform .5s var(--ease); }
+.btn:hover svg{ transform: translateX(4px); }
+
+/* ============================================================
+   REVEAL ANIMATION
+   ============================================================ */
+.reveal{
+  opacity:0;
+  transform: translateY(36px);
+  transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
+}
+.reveal.is-visible{ opacity:1; transform:translateY(0); }
+.reveal-delay-1.is-visible{ transition-delay:.12s; }
+.reveal-delay-2.is-visible{ transition-delay:.24s; }
+.reveal-delay-3.is-visible{ transition-delay:.36s; }
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding:28px var(--gutter);
+  display:flex; align-items:center; justify-content:space-between;
+  transition: all .6s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+.nav.solid{
+  background:rgba(244,241,235,0.92);
+  backdrop-filter: blur(14px);
+  padding-top:18px; padding-bottom:18px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.nav-mark{
+  font-family:var(--display);
+  font-size:22px;
+  letter-spacing:0.04em;
+  color:var(--bg);
+  transition: color .6s var(--ease);
+}
+.nav-mark span{ color:var(--accent); }
+.nav.solid .nav-mark{ color:var(--primary); }
+
+.nav-links{
+  display:flex; gap:44px;
+  list-style:none;
+}
+.nav-links a{
+  font-size:12.5px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--bg);
+  opacity:0.9;
+  position:relative;
+  padding-bottom:4px;
+  transition: color .6s var(--ease), opacity .3s;
+}
+.nav-links a::after{
+  content:''; position:absolute; left:0; bottom:0; width:0; height:1px;
+  background:currentColor; transition: width .4s var(--ease);
+}
+.nav-links a:hover::after{ width:100%; }
+.nav.solid .nav-links a{ color:var(--primary); }
+.nav-links a:hover{ opacity:1; }
+
+.nav-cta{
+  font-size:12px; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--bg); border:1px solid rgba(244,241,235,0.5);
+  padding:11px 22px; transition: all .6s var(--ease);
+}
+.nav.solid .nav-cta{ color:var(--primary); border-color:rgba(28,30,32,0.3); }
+.nav-cta:hover{ background:var(--bg); color:var(--primary); }
+.nav.solid .nav-cta:hover{ background:var(--primary); color:var(--bg); }
+
+.nav-toggle{ display:none; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;
+  height:100vh;
+  min-height:760px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  color:var(--bg);
+  overflow:hidden;
+}
+.hero-media{
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(14,15,16,0.46) 0%, rgba(13,14,15,0.5) 38%, rgba(10,11,12,0.76) 100%),
+              url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2400&auto=format&fit=crop') center 58%/cover no-repeat;
+  transform: scale(1.06);
+  animation: heroReveal 2.6s var(--ease) forwards, heroDrift 26s ease-in-out 2.6s infinite alternate;
+}
+@keyframes heroReveal{ from{ transform:scale(1.15); } to{ transform:scale(1.06); } }
+@keyframes heroDrift{ from{ transform:scale(1.06); } to{ transform:scale(1.11); } }
+
+.hero-plot{
+  position:absolute; top:0; right:0; width:min(46vw,620px); height:100%;
+  opacity:.5; pointer-events:none;
+  mix-blend-mode: soft-light;
+}
+.hero-plot svg{ width:100%; height:100%; }
+
+.hero-inner{
+  position:relative; z-index:2;
+  padding: 0 var(--gutter);
+  margin-top: clamp(64px,10vh,148px);
+  max-width:var(--max);
+  margin-left:auto; margin-right:auto;
+  width:100%;
+}
+.hero-kicker{
+  display:flex; align-items:center; gap:16px;
+  font-size:11.5px; letter-spacing:0.3em; text-transform:uppercase;
+  color:rgba(244,241,235,0.55); font-weight:500; margin-bottom:22px;
+  opacity:0; animation: fadeUp 1s var(--ease) .4s forwards;
+}
+.hero-kicker .rule{ width:32px; height:1px; background:rgba(244,241,235,0.4); }
+.hero-eyebrow{
+  font-size:12.5px; letter-spacing:0.24em; text-transform:uppercase;
+  color:var(--accent); font-weight:500; margin-bottom:28px;
+  display:flex; align-items:center; gap:14px;
+  opacity:0; animation: fadeUp 1s var(--ease) .56s forwards;
+}
+.hero-eyebrow::before{ content:''; width:40px; height:1px; background:var(--accent); }
+
+.hero h1{
+  font-size:clamp(48px, 7.8vw, 118px);
+  color:var(--white);
+  font-weight:400;
+  max-width:17ch;
+  letter-spacing:-0.01em;
+  opacity:0; animation: fadeUp 1.15s var(--ease) .72s forwards;
+}
+.hero h1 em{ font-style:italic; color:var(--accent); font-weight:400; }
+
+.hero-sub{
+  margin-top:30px;
+  max-width:46ch;
+  font-size:17.5px;
+  color:rgba(244,241,235,0.82);
+  font-weight:300;
+  line-height:1.75;
+  opacity:0; animation: fadeUp 1.15s var(--ease) .9s forwards;
+}
+
+.hero-actions{
+  margin-top:48px;
+  display:flex; gap:18px; flex-wrap:wrap;
+  opacity:0; animation: fadeUp 1.15s var(--ease) 1.08s forwards;
+}
+
+@keyframes fadeUp{ from{ opacity:0; transform:translateY(24px);} to{ opacity:1; transform:translateY(0);} }
+
+.scroll-cue{
+  position:absolute; bottom:40px; left:var(--gutter); z-index:2;
+  display:flex; align-items:center; gap:12px;
+  color:rgba(244,241,235,0.7);
+  font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
+  opacity:0; animation: fadeUp 1s ease 1.3s forwards;
+}
+.scroll-cue .line{
+  width:1px; height:38px; background:rgba(244,241,235,0.35); position:relative; overflow:hidden;
+}
+.scroll-cue .line::after{
+  content:''; position:absolute; top:-100%; left:0; width:100%; height:100%;
+  background:var(--accent); animation: cueDrop 2.2s ease-in-out infinite;
+}
+@keyframes cueDrop{ 0%{ top:-100%; } 60%{ top:100%; } 100%{ top:100%; } }
+
+/* ============================================================
+   SITE-LINE DIVIDER (signature motif)
+   ============================================================ */
+.siteline{
+  width:100%; overflow:hidden; line-height:0;
+  color: var(--line);
+}
+.siteline svg{ width:100%; height:auto; display:block; }
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about{ padding: clamp(96px,12vw,168px) 0; background:var(--bg); }
+.about-grid{
+  display:grid; grid-template-columns: 0.9fr 1.1fr; gap:clamp(40px,6vw,100px);
+  align-items:start;
+}
+.about-media{
+  position:relative; border-radius:var(--radius); overflow:hidden;
+  aspect-ratio: 4/5.1;
+}
+.about-media img{ width:100%; height:100%; object-fit:cover; transition: transform 1.4s var(--ease); }
+.about-media:hover img{ transform: scale(1.05); }
+.about-media-tag{
+  position:absolute; left:22px; bottom:22px; background:rgba(244,241,235,0.92);
+  backdrop-filter: blur(6px);
+  padding:14px 20px; font-size:12px; letter-spacing:0.08em; color:var(--primary);
+  border-radius:2px;
+}
+.about-media-tag strong{ font-family:var(--display); font-size:15px; display:block; font-weight:500; }
+
+.about-copy p{ color:var(--secondary); font-weight:300; margin-bottom:20px; max-width:58ch; }
+.about-copy p:last-of-type{ margin-bottom:0; }
+.about-copy .lede{ margin-bottom:28px; }
+
+.about-stats{
+  margin-top:60px; padding-top:48px; border-top:1px solid var(--line);
+  display:grid; grid-template-columns: 1.3fr 1fr; gap:clamp(32px,5vw,64px); align-items:end;
+}
+.stat-feature b{
+  font-family:var(--display); font-size:clamp(64px,7.6vw,112px); font-weight:400; color:var(--primary); line-height:0.86; display:block;
+}
+.stat-feature .stat-suffix{ font-size:0.3em; color:var(--accent); font-weight:400; margin-left:4px; vertical-align:0.46em; }
+.stat-feature .stat-label{ display:block; margin-top:20px; font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--secondary); max-width:20ch; }
+
+.stat-side{ display:flex; flex-direction:column; gap:30px; padding-left:clamp(24px,3vw,40px); border-left:1px solid var(--line); }
+.stat-row b{ font-family:var(--display); font-size:clamp(30px,3.1vw,42px); font-weight:400; color:var(--primary); line-height:1; display:block; }
+.stat-row .stat-label{ display:block; margin-top:10px; font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--secondary); }
+
+/* ============================================================
+   SIGNATURE DEVELOPMENTS
+   ============================================================ */
+.developments{ background:var(--primary); color:var(--bg); padding:clamp(96px,12vw,140px) 0 0; }
+.dev-head{ padding-bottom:clamp(48px,7vw,96px); }
+.dev-head .eyebrow{ color:var(--accent); }
+.dev-head .eyebrow::before{ background:var(--accent); }
+.dev-head h2{ color:var(--bg); }
+.dev-head .lede{ color:rgba(244,241,235,0.6); }
+
+.dev-project{
+  border-top:1px solid rgba(244,241,235,0.14);
+  padding: clamp(56px,8vw,96px) 0;
+  display:grid; grid-template-columns: 1fr 1fr;
+  gap:clamp(32px,5vw,80px);
+  align-items:center;
+}
+.dev-project:last-child{ border-bottom:1px solid rgba(244,241,235,0.14); }
+.dev-project.flip{ direction:rtl; }
+.dev-project.flip > *{ direction:ltr; }
+
+.dev-media{
+  position:relative; border-radius:var(--radius); overflow:hidden;
+  aspect-ratio:16/11.5;
+}
+.dev-media img{ width:100%; height:100%; object-fit:cover; transition: transform 1.6s var(--ease); }
+.dev-project:hover .dev-media img{ transform:scale(1.06); }
+.dev-plot{
+  position:absolute; top:22px; left:22px;
+  font-family:var(--display); font-size:15px; letter-spacing:0.04em;
+  color:var(--white); background:rgba(28,30,32,0.42); backdrop-filter: blur(6px);
+  padding:8px 16px; border-radius:2px;
+}
+
+.dev-copy .dev-index{
+  font-family:var(--display); font-size:13px; letter-spacing:0.1em; color:var(--accent); margin-bottom:18px; display:block; text-transform:uppercase;
+}
+.dev-copy h3{
+  font-size:clamp(30px,3.4vw,46px); color:var(--bg); font-weight:400; margin-bottom:16px;
+}
+.dev-meta{
+  display:flex; gap:22px; flex-wrap:wrap; margin-bottom:24px;
+  font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(244,241,235,0.55);
+}
+.dev-meta span{ padding-left:22px; position:relative; }
+.dev-meta span:first-child{ padding-left:0; }
+.dev-meta span:not(:first-child)::before{
+  content:''; position:absolute; left:0; top:50%; width:4px; height:4px; border-radius:50%;
+  background:var(--accent); transform:translateY(-50%);
+}
+.dev-copy p{ color:rgba(244,241,235,0.68); font-weight:300; max-width:48ch; margin-bottom:30px; }
+
+.dev-link{
+  display:inline-flex; align-items:center; gap:12px; font-size:12.5px;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--bg);
+  border-bottom:1px solid rgba(244,241,235,0.3); padding-bottom:10px;
+  transition: border-color .4s var(--ease), color .4s var(--ease);
+}
+.dev-link svg{ width:14px; height:14px; transition: transform .5s var(--ease); }
+.dev-link:hover{ color:var(--accent); border-color:var(--accent); }
+.dev-link:hover svg{ transform: translateX(6px); }
+
+/* ============================================================
+   PROCESS
+   ============================================================ */
+.process{ padding:clamp(96px,12vw,168px) 0; background:var(--bg); }
+.process-list{ }
+.process-item{
+  display:grid; grid-template-columns: 90px 1.1fr 1.6fr; gap:clamp(20px,4vw,56px);
+  padding: clamp(32px,4.4vw,48px) 0;
+  border-top:1px solid var(--line);
+  align-items:center;
+}
+.process-list .process-item:last-child{ border-bottom:1px solid var(--line); }
+.process-num{
+  font-family:var(--display); font-size:15px; color:var(--accent); letter-spacing:0.06em;
+}
+.process-item h3{ font-size:clamp(24px,2.4vw,32px); font-weight:400; }
+.process-item p{ color:var(--secondary); font-weight:300; max-width:52ch; font-size:15px; }
+.process-icon{ width:38px; height:38px; opacity:.8; }
+
+/* ============================================================
+   IMPACT / NUMBERS
+   ============================================================ */
+.impact{ background:var(--bg-alt); padding:clamp(88px,11vw,140px) 0; }
+.impact-grid{
+  display:grid; grid-template-columns:repeat(5,1fr); gap:clamp(28px,4vw,40px);
+}
+.impact-item{ text-align:left; border-left:1px solid var(--line); padding-left:22px; }
+.impact-num{
+  font-family:var(--display); font-size:clamp(38px,4.6vw,58px); color:var(--primary); font-weight:400; display:block; line-height:1;
+}
+.impact-label{ display:block; margin-top:14px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--secondary); max-width:16ch; }
+
+/* ============================================================
+   WHY VERITAS
+   ============================================================ */
+.why{ padding:clamp(96px,12vw,168px) 0; background:var(--bg); }
+.why-grid{ display:grid; grid-template-columns: 0.85fr 1.15fr; gap:clamp(40px,6vw,96px); }
+.why-pillars{ display:flex; flex-direction:column; }
+.why-pillar{
+  display:grid; grid-template-columns:56px 1fr; gap:24px;
+  padding:30px 0; border-top:1px solid var(--line);
+}
+.why-pillars .why-pillar:last-child{ border-bottom:1px solid var(--line); }
+.why-pillar svg{ width:30px; height:30px; color:var(--accent); }
+.why-pillar h4{ font-size:22px; font-weight:500; margin-bottom:8px; }
+.why-pillar p{ color:var(--secondary); font-weight:300; font-size:15px; max-width:44ch; }
+.why-sticky{ position:sticky; top:120px; align-self:start; }
+.why-sticky .lede{ margin-bottom:0; max-width:34ch; }
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials{ position:relative; background:var(--primary); color:var(--bg); padding:clamp(96px,13vw,168px) 0; }
+.testi-slide{ display:none; }
+.testi-slide.active{ display:grid; }
+.testi-slide{ grid-template-columns: 1fr 1fr; gap:clamp(40px,6vw,90px); align-items:center; }
+.testi-media{ border-radius:var(--radius); overflow:hidden; aspect-ratio:5/4; }
+.testi-media img{ width:100%; height:100%; object-fit:cover; }
+.testi-quote{ font-family:var(--display); font-style:italic; font-weight:300; font-size:clamp(26px,2.7vw,36px); line-height:1.4; color:var(--bg); }
+.testi-quote span{ color:var(--accent); }
+.testi-attr{ margin-top:32px; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(244,241,235,0.55); }
+.testi-attr strong{ display:block; color:var(--bg); font-family:var(--display); font-size:17px; text-transform:none; letter-spacing:0.02em; margin-bottom:4px; font-weight:500; }
+.testi-dots{ display:flex; gap:10px; margin-top:44px; }
+.testi-dots button{ width:8px; height:8px; border-radius:50%; background:rgba(244,241,235,0.25); border:none; transition: all .4s var(--ease); }
+.testi-dots button.active{ background:var(--accent); width:26px; border-radius:5px; }
+
+/* ============================================================
+   NEWS
+   ============================================================ */
+.news{ padding:clamp(96px,12vw,168px) 0; background:var(--bg); }
+.news-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:clamp(48px,7vw,88px); gap:24px; flex-wrap:wrap; }
+.news-head h2{ margin:0; }
+.news-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(32px,4vw,48px); }
+.news-card{ display:block; }
+.news-media{ border-radius:var(--radius); overflow:hidden; aspect-ratio:4/3; margin-bottom:22px; }
+.news-media img{ width:100%; height:100%; object-fit:cover; transition: transform 1s var(--ease); }
+.news-card:hover .news-media img{ transform:scale(1.06); }
+.news-cat{ font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:12px; display:block; }
+.news-card h3{ font-size:23px; font-weight:500; font-family:var(--display); margin-bottom:10px; max-width:26ch; }
+.news-card p{ font-size:14px; color:var(--secondary); font-weight:300; }
+.news-date{ font-size:12px; color:var(--secondary); margin-top:16px; display:block; }
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact{ position:relative; background:var(--primary); color:var(--bg); padding:clamp(96px,12vw,168px) 0; overflow:hidden; }
+.contact::before{
+  content:''; position:absolute; inset:0;
+  background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000&auto=format&fit=crop') center/cover;
+  opacity:0.16;
+}
+.contact-inner{ position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px,6vw,96px); }
+.contact-copy .lede{ color:rgba(244,241,235,0.65); }
+.offices{ margin-top:48px; display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.office h4{ color:var(--bg); font-size:18px; font-weight:500; margin-bottom:6px; }
+.office span{ font-size:13.5px; color:rgba(244,241,235,0.55); display:block; line-height:1.6; }
+
+.form-group{ margin-bottom:26px; }
+.form-group label{ display:block; font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(244,241,235,0.55); margin-bottom:10px; }
+.form-group input, .form-group textarea, .form-group select{
+  width:100%; background:transparent; border:none; border-bottom:1px solid rgba(244,241,235,0.28);
+  color:var(--bg); font-family:var(--body); font-size:16px; padding:10px 0; font-weight:300;
+  transition: border-color .3s;
+}
+.form-group input::placeholder, .form-group textarea::placeholder{ color:rgba(244,241,235,0.32); }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus{ border-color:var(--accent); outline:none; }
+.form-group select{ color:rgba(244,241,235,0.9); }
+.form-group select option{ background:var(--primary); }
+.form-row{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.form-note{ font-size:12px; color:rgba(244,241,235,0.4); margin-top:6px; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{ background:var(--bg-alt); padding:64px 0 32px; }
+.footer-top{ display:grid; grid-template-columns:1.2fr 1fr 1fr 1.2fr; gap:40px; padding-bottom:56px; border-bottom:1px solid var(--line); }
+.footer-mark{ font-family:var(--display); font-size:26px; color:var(--primary); margin-bottom:16px; }
+.footer-mark span{ color:var(--accent); }
+.footer-tag{ color:var(--secondary); font-size:14px; max-width:30ch; font-weight:300; }
+.footer h5{ font-family:var(--body); font-size:11.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--primary); margin-bottom:18px; font-weight:600; }
+.footer ul{ list-style:none; display:flex; flex-direction:column; gap:11px; }
+.footer ul a{ font-size:14px; color:var(--secondary); transition:color .3s; }
+.footer ul a:hover{ color:var(--primary); }
+.footer-news form{ display:flex; border-bottom:1px solid var(--line); padding-bottom:10px; }
+.footer-news input{ flex:1; border:none; background:transparent; font-size:14px; font-family:inherit; color:var(--text); }
+.footer-news input:focus{ outline:none; }
+.footer-news button{ background:none; border:none; color:var(--accent); font-size:13px; letter-spacing:0.06em; text-transform:uppercase; }
+.footer-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:28px; flex-wrap:wrap; gap:16px; }
+.footer-bottom p{ font-size:12.5px; color:var(--secondary); }
+.footer-social{ display:flex; gap:20px; list-style:none; }
+.footer-social a{ font-size:12.5px; color:var(--secondary); text-transform:uppercase; letter-spacing:0.06em; }
+.footer-social a:hover{ color:var(--primary); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 980px){
+  .about-grid, .why-grid, .contact-inner{ grid-template-columns:1fr; }
+  .why-sticky{ position:static; order:-1; margin-bottom:12px; }
+  .dev-project{ grid-template-columns:1fr; }
+  .dev-project.flip{ direction:ltr; }
+  .dev-media{ order:-1; }
+  .impact-grid{ grid-template-columns:repeat(2,1fr); row-gap:36px; }
+  .news-grid{ grid-template-columns:1fr; }
+  .footer-top{ grid-template-columns:1fr 1fr; row-gap:36px; }
+  .process-item{ grid-template-columns:1fr; gap:14px; }
+  .form-row{ grid-template-columns:1fr; }
+  .offices{ grid-template-columns:1fr; }
+  .about-stats{ grid-template-columns:1fr; }
+  .stat-side{ border-left:none; border-top:1px solid var(--line); padding-left:0; padding-top:28px; flex-direction:row; gap:clamp(32px,6vw,64px); }
+}
+
+@media (max-width: 720px){
+  .nav-links, .nav-cta{ display:none; }
+  .nav-toggle{ display:flex; }
+  .impact-grid{ grid-template-columns:1fr 1fr; }
+  .footer-top{ grid-template-columns:1fr; }
+  .hero h1{ max-width:none; }
+  .stat-side{ flex-direction:column; gap:24px; }
+}
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+.back-to-top{
+  position:fixed;
+  right:clamp(18px,3vw,36px);
+  bottom:clamp(18px,3vw,36px);
+  z-index:90;
+  width:52px; height:52px;
+  border-radius:50%;
+  background:var(--primary);
+  color:var(--bg);
+  border:1px solid rgba(244,241,235,0.14);
+  box-shadow: 0 12px 28px -14px rgba(28,30,32,0.45);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; visibility:hidden;
+  transform: translateY(14px);
+  transition: opacity .5s var(--ease), transform .5s var(--ease), visibility .5s, background .4s var(--ease), box-shadow .4s var(--ease);
+}
+.back-to-top.visible{ opacity:1; visibility:visible; transform:translateY(0); }
+.back-to-top:hover{ background:var(--accent); box-shadow: 0 16px 34px -14px rgba(28,30,32,0.55); }
+.back-to-top svg{ width:18px; height:18px; transition: transform .4s var(--ease); }
+.back-to-top:hover svg{ transform: translateY(-2px); }
+
+@media (max-width:720px){
+  .back-to-top{ width:46px; height:46px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav-mark">VERITAS<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Overview</a></li>
+    <li><a href="#developments">Developments</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Enquire</a>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-media"></div>
+  <div class="hero-plot" aria-hidden="true">
+    <svg viewBox="0 0 400 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 40 L360 90 L330 300 L250 340 L280 520 L180 620 L60 560 L90 380 L20 260 Z" stroke="#F4F1EB" stroke-width="1"/>
+      <path d="M150 200 L260 220 L240 380 L140 400 Z" stroke="#9F8560" stroke-width="1"/>
+      <circle cx="150" cy="200" r="3" fill="#9F8560"/>
+      <circle cx="260" cy="220" r="3" fill="#9F8560"/>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-kicker"><span class="rule"></span>Veritas Developments</div>
+    <div class="hero-eyebrow">Est. 1984 — Land, Architecture, Legacy</div>
+    <h1>Building landmarks.<br>Shaping <em>legacies.</em></h1>
+    <p class="hero-sub">For four decades Veritas Developments has turned ambitious ground into architecture that endures — landmark residences, commercial destinations and master-planned communities across fourteen countries.</p>
+    <div class="hero-actions">
+      <a href="#developments" class="btn btn-primary">View Developments <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#about" class="btn btn-outline on-dark">Our Philosophy</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="line"></span> Scroll</div>
+</section>
+
+<div class="siteline" aria-hidden="true">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30 L120 30 L150 10 L280 10 L310 30 L560 30 L590 50 L740 50 L770 30 L1020 30 L1050 12 L1200 12 L1230 30 L1440 30" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-media reveal">
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1400&auto=format&fit=crop" alt="Interior architectural staircase, a signature Veritas material study" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(160deg,#2b2b2b,#1c1e20)'; this.remove();">
+      <div class="about-media-tag"><strong>No. 001</strong>Founding site, Lisbon</div>
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow reveal">Our Philosophy</div>
+      <h2 class="reveal" style="margin:22px 0 26px; font-size:clamp(32px,4vw,48px); max-width:16ch;">We do not build buildings. We build the ground beneath them.</h2>
+      <p class="lede reveal">Every Veritas development begins decades before the first foundation is poured — in the reading of a city, a coastline, a skyline still waiting to be written.</p>
+      <p class="reveal reveal-delay-1">We acquire land with the patience of an institution and the conviction of an architect. Our masterplans are drawn to outlast trend cycles, our buildings engineered to be inherited rather than resold. This is development measured in generations, not quarters.</p>
+      <p class="reveal reveal-delay-2">Today, Veritas operates across residential, commercial and hospitality destinations in fourteen countries, guided by a single standard: if it will not still matter in fifty years, we do not build it.</p>
+      <div class="about-stats reveal reveal-delay-2">
+        <div class="stat-feature">
+          <b><span class="count" data-count="68">0</span><span class="stat-suffix">+</span></b>
+          <span class="stat-label">Landmark Developments Delivered</span>
+        </div>
+        <div class="stat-side">
+          <div class="stat-row">
+            <b><span class="count" data-count="41">0</span></b>
+            <span class="stat-label">Years of Practice</span>
+          </div>
+          <div class="stat-row">
+            <b><span class="count" data-count="14">0</span></b>
+            <span class="stat-label">Countries Served</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIGNATURE DEVELOPMENTS ============ -->
+<section class="developments" id="developments">
+  <div class="wrap dev-head">
+    <div class="eyebrow reveal">Signature Developments</div>
+    <h2 class="reveal" style="margin-top:22px;">Four sites. Four convictions.</h2>
+    <p class="lede reveal" style="margin-top:20px;">A working portfolio, not a catalogue — each development represents a distinct thesis about how people ought to live, work and gather.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="dev-project reveal">
+      <div class="dev-media">
+        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1400&auto=format&fit=crop" alt="Meridian House, a residential tower in Singapore with a folded glass facade" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(160deg,#3a3a3a,#1c1e20)'; this.remove();">
+        <span class="dev-plot">Site 01 / 04</span>
+      </div>
+      <div class="dev-copy">
+        <span class="dev-index">01 — Residential Tower</span>
+        <h3>Meridian House</h3>
+        <div class="dev-meta"><span>Singapore</span><span>Completed 2023</span><span>212 Residences</span></div>
+        <p>A folded glass tower above the Singapore River, conceived with a rotating facade that reduces solar gain while framing the water from every residence. The ground plane returns entirely to public gardens.</p>
+        <a href="#" class="dev-link">Explore Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="dev-project flip reveal">
+      <div class="dev-media">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1400&auto=format&fit=crop" alt="The Obsidian Quarter, a mixed-use masterplan in Doha at dusk" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(160deg,#26221d,#1c1e20)'; this.remove();">
+        <span class="dev-plot">Site 02 / 04</span>
+      </div>
+      <div class="dev-copy">
+        <span class="dev-index">02 — Mixed-Use Masterplan</span>
+        <h3>The Obsidian Quarter</h3>
+        <div class="dev-meta"><span>Doha, Qatar</span><span>Completed 2021</span><span>38 Hectares</span></div>
+        <p>A 38-hectare district built around a basalt-clad promenade, combining cultural institutions, low-rise residences and commercial frontage into a single walkable masterplan shielded from the coastal heat.</p>
+        <a href="#" class="dev-link">Explore Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="dev-project reveal">
+      <div class="dev-media">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1400&auto=format&fit=crop" alt="Casa Lumen, luxury residences in Lisbon with a limestone and glass interior" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(160deg,#3d372e,#1c1e20)'; this.remove();">
+        <span class="dev-plot">Site 03 / 04</span>
+      </div>
+      <div class="dev-copy">
+        <span class="dev-index">03 — Luxury Residences</span>
+        <h3>Casa Lumen</h3>
+        <div class="dev-meta"><span>Lisbon, Portugal</span><span>Completed 2022</span><span>46 Residences</span></div>
+        <p>Set into a limestone hillside above the Tagus, Casa Lumen reinterprets Lisbon's traditional courtyard house at scale — each residence organised around a private light well clad in hand-finished stone.</p>
+        <a href="#" class="dev-link">Explore Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="dev-project flip reveal">
+      <div class="dev-media">
+        <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?q=80&w=1400&auto=format&fit=crop" alt="Northbank Exchange, a commercial landmark in London with a glass curtain wall" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(160deg,#2e3336,#1c1e20)'; this.remove();">
+        <span class="dev-plot">Site 04 / 04</span>
+      </div>
+      <div class="dev-copy">
+        <span class="dev-index">04 — Commercial Landmark</span>
+        <h3>Northbank Exchange</h3>
+        <div class="dev-meta"><span>London, UK</span><span>Completed 2024</span><span>62,000 sqm</span></div>
+        <p>A riverside commercial landmark built to Passivhaus standard, its stepped profile terracing down toward the Thames to preserve historic sightlines from the opposite bank.</p>
+        <a href="#" class="dev-link">Explore Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow reveal">Development Process</div>
+      <h2 class="reveal" style="margin-top:22px;">Five disciplines, one continuous thread.</h2>
+    </div>
+    <div class="process-list">
+      <div class="process-item reveal">
+        <span class="process-num">01</span>
+        <h3>Land Acquisition</h3>
+        <p>Sites are selected against a fifty-year horizon — proximity to transit and water, zoning trajectory, and the character of the surrounding city are weighed years before a transaction closes.</p>
+      </div>
+      <div class="process-item reveal">
+        <span class="process-num">02</span>
+        <h3>Master Planning</h3>
+        <p>Urban planners and landscape architects establish the public realm first, so that streets, gardens and sightlines are resolved before a single building volume is set.</p>
+      </div>
+      <div class="process-item reveal">
+        <span class="process-num">03</span>
+        <h3>Architecture &amp; Engineering</h3>
+        <p>In-house architects work alongside structural and environmental engineers from concept through construction documentation, ensuring design intent survives contact with reality.</p>
+      </div>
+      <div class="process-item reveal">
+        <span class="process-num">04</span>
+        <h3>Construction</h3>
+        <p>Delivery is managed directly rather than handed to third-party contractors, with material tolerances and finish quality inspected against the original architectural drawings.</p>
+      </div>
+      <div class="process-item reveal">
+        <span class="process-num">05</span>
+        <h3>Delivery</h3>
+        <p>Ownership transitions with a full architectural archive and a maintenance philosophy built to preserve the building's original intent for the decades that follow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMPACT IN NUMBERS ============ -->
+<section class="impact">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:56px;">
+      <div class="eyebrow reveal">Impact in Numbers</div>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-item reveal"><span class="impact-num"><span class="count" data-count="68">0</span>+</span><span class="impact-label">Developments Completed</span></div>
+      <div class="impact-item reveal reveal-delay-1"><span class="impact-num">$<span class="count" data-count="4.2" data-decimal="1">0</span>B</span><span class="impact-label">Total Investment Value</span></div>
+      <div class="impact-item reveal reveal-delay-1"><span class="impact-num"><span class="count" data-count="2.3" data-decimal="1">0</span>M</span><span class="impact-label">Sqm Developed</span></div>
+      <div class="impact-item reveal reveal-delay-2"><span class="impact-num"><span class="count" data-count="14">0</span></span><span class="impact-label">Countries</span></div>
+      <div class="impact-item reveal reveal-delay-2"><span class="impact-num"><span class="count" data-count="27">0</span></span><span class="impact-label">International Awards</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY VERITAS ============ -->
+<section class="why">
+  <div class="wrap why-grid">
+    <div class="why-sticky reveal">
+      <div class="eyebrow">Why Veritas</div>
+      <h2 style="margin:22px 0 24px; font-size:clamp(32px,3.6vw,46px);">What distinguishes a Veritas address.</h2>
+      <p class="lede">Five convictions guide every acquisition, every masterplan, every material choice.</p>
+    </div>
+    <div class="why-pillars">
+      <div class="why-pillar reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
+        <div><h4>Architectural Excellence</h4><p>Every project is led by an in-house design authority, never diluted by a purely speculative brief.</p></div>
+      </div>
+      <div class="why-pillar reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <div><h4>Prime Locations</h4><p>Sites are chosen for permanence — waterfronts, historic districts and transit-anchored ground that cannot be replicated.</p></div>
+      </div>
+      <div class="why-pillar reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2s7 3 7 10a7 7 0 1 1-14 0c0-7 7-10 7-10z"/></svg>
+        <div><h4>Sustainability</h4><p>Passivhaus and BREEAM standards are treated as a design baseline, not a certification pursued after the fact.</p></div>
+      </div>
+      <div class="why-pillar reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>
+        <div><h4>Investment Confidence</h4><p>Institutional-grade reporting and a four-decade delivery record give partners underwriting certainty from acquisition onward.</p></div>
+      </div>
+      <div class="why-pillar reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 12l4-2M3 12l4 2"/></svg>
+        <div><h4>Long-Term Vision</h4><p>We hold, rather than flip, a portion of every masterplan — our incentives remain aligned with the buildings decades after delivery.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials">
+  <div class="wrap">
+    <div class="testi-slide active" data-slide="0">
+      <div class="testi-media reveal">
+        <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?q=80&w=1200&auto=format&fit=crop" alt="Detail of Casa Lumen's stone facade in Lisbon" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(160deg,#33302a,#1c1e20)'; this.remove();">
+      </div>
+      <div class="reveal">
+        <p class="testi-quote">&ldquo;We have underwritten four Veritas developments over twelve years. Each has appreciated <span>ahead of every comparable</span> in its market — the discipline shows up in the resale value.&rdquo;</p>
+        <div class="testi-attr"><strong>Managing Partner</strong>Private Investment Office, Zurich</div>
+      </div>
+    </div>
+    <div class="testi-slide" data-slide="1">
+      <div class="testi-media reveal">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1200&auto=format&fit=crop" alt="Architectural detail of Northbank Exchange in London" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(160deg,#2e2c28,#1c1e20)'; this.remove();">
+      </div>
+      <div class="reveal">
+        <p class="testi-quote">&ldquo;Veritas is the rare developer that treats the public realm as seriously as the building. <span>The Obsidian Quarter</span> genuinely changed how our ministry approaches waterfront planning.&rdquo;</p>
+        <div class="testi-attr"><strong>Director of Urban Planning</strong>Government Partner, Doha</div>
+      </div>
+    </div>
+    <div class="testi-slide" data-slide="2">
+      <div class="testi-media reveal">
+        <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?q=80&w=1200&auto=format&fit=crop" alt="Facade detail of Meridian House in Singapore" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(160deg,#2b2d2f,#1c1e20)'; this.remove();">
+      </div>
+      <div class="reveal">
+        <p class="testi-quote">&ldquo;Meridian House was delivered to the millimetre tolerances promised at concept stage. In three decades of commissioning towers, that has <span>never once happened before.</span>&rdquo;</p>
+        <div class="testi-attr"><strong>Chief Investment Officer</strong>Sovereign Wealth Fund, Singapore</div>
+      </div>
+    </div>
+    <div class="testi-dots">
+      <button class="active" data-goto="0" aria-label="Testimonial 1"></button>
+      <button data-goto="1" aria-label="Testimonial 2"></button>
+      <button data-goto="2" aria-label="Testimonial 3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWS & INSIGHTS ============ -->
+<section class="news" id="insights">
+  <div class="wrap">
+    <div class="news-head">
+      <div>
+        <div class="eyebrow reveal">News &amp; Insights</div>
+        <h2 class="reveal" style="margin-top:22px;">Notes from the field.</h2>
+      </div>
+      <a href="#" class="btn btn-outline reveal">View All Insights</a>
+    </div>
+    <div class="news-grid">
+      <a href="#" class="news-card reveal">
+        <div class="news-media"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=1000&auto=format&fit=crop" alt="Interior of a Veritas residential lobby" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(160deg,#e3ded3,#c9c2b3)'; this.remove();"></div>
+        <span class="news-cat">Urban Planning</span>
+        <h3>What the 15-minute city gets wrong about density</h3>
+        <p>A rebuttal from our masterplanning team on why walkability requires more than proximity.</p>
+        <span class="news-date">June 2026</span>
+      </a>
+      <a href="#" class="news-card reveal reveal-delay-1">
+        <div class="news-media"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=1000&auto=format&fit=crop" alt="Facade material study for a Veritas project" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(160deg,#e3ded3,#c9c2b3)'; this.remove();"></div>
+        <span class="news-cat">Sustainability</span>
+        <h3>Why we stopped chasing green certifications</h3>
+        <p>On treating performance, not paperwork, as the real measure of a sustainable building.</p>
+        <span class="news-date">April 2026</span>
+      </a>
+      <a href="#" class="news-card reveal reveal-delay-2">
+        <div class="news-media"><img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?q=80&w=1000&auto=format&fit=crop" alt="Aerial view of a Veritas masterplan under construction" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(160deg,#e3ded3,#c9c2b3)'; this.remove();"></div>
+        <span class="news-cat">Investment</span>
+        <h3>The case for holding, not flipping, landmark assets</h3>
+        <p>Our Chief Investment Officer on why patient capital still outperforms in prime property.</p>
+        <span class="news-date">February 2026</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap contact-inner">
+    <div class="contact-copy reveal">
+      <div class="eyebrow">Enquire</div>
+      <h2 style="color:var(--bg); margin:22px 0 20px; font-size:clamp(32px,3.8vw,50px);">Begin a conversation.</h2>
+      <p class="lede">For acquisitions, partnerships and development enquiries, our team responds within two working days.</p>
+      <div class="offices">
+        <div class="office"><h4>London</h4><span>1 Northbank Quay<br>London, EC4 9BW</span></div>
+        <div class="office"><h4>Singapore</h4><span>88 Marina Terrace<br>Singapore 018956</span></div>
+        <div class="office"><h4>Doha</h4><span>Obsidian Quarter, Tower 2<br>Doha, Qatar</span></div>
+        <div class="office"><h4>Lisbon</h4><span>Rua do Alto Douro 14<br>1200-Lisbon, Portugal</span></div>
+      </div>
+      <p class="form-note" style="margin-top:36px;">enquiries@veritasdevelopments.com — +44 20 7946 0891</p>
+    </div>
+    <form class="contact-form reveal reveal-delay-1" onsubmit="return handleFormSubmit(event)">
+      <div class="form-row">
+        <div class="form-group"><label for="fname">Full Name</label><input id="fname" type="text" placeholder="Alexandra Chen" required></div>
+        <div class="form-group"><label for="femail">Email</label><input id="femail" type="email" placeholder="you@company.com" required></div>
+      </div>
+      <div class="form-group"><label for="finterest">Area of Interest</label>
+        <select id="finterest">
+          <option>Residential Acquisition</option>
+          <option>Commercial Partnership</option>
+          <option>Investment Enquiry</option>
+          <option>Media &amp; Press</option>
+        </select>
+      </div>
+      <div class="form-group"><label for="fmsg">Message</label><textarea id="fmsg" rows="3" placeholder="Tell us about your enquiry" required></textarea></div>
+      <button type="submit" class="btn btn-primary" style="background:var(--accent); color:var(--white); margin-top:8px;">Send Enquiry
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-mark">VERITAS<span>.</span></div>
+        <p class="footer-tag">Building landmarks and shaping legacies across fourteen countries since 1984.</p>
+      </div>
+      <div>
+        <h5>Navigate</h5>
+        <ul>
+          <li><a href="#about">Overview</a></li>
+          <li><a href="#developments">Developments</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#insights">Insights</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Modern Slavery Statement</a></li>
+        </ul>
+      </div>
+      <div class="footer-news">
+        <h5>Newsletter</h5>
+        <p style="color:var(--secondary); font-size:14px; margin-bottom:18px; font-weight:300;">Quarterly notes on our developments and market perspective.</p>
+        <form onsubmit="event.preventDefault(); this.reset(); alert('Subscribed — thank you.');">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Veritas Developments. All rights reserved.</p>
+      <ul class="footer-social">
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+// ---------- Nav solidify on scroll ----------
+const nav = document.getElementById('nav');
+const onScroll = () => {
+  if (window.scrollY > 60) nav.classList.add('solid');
+  else nav.classList.remove('solid');
+};
+window.addEventListener('scroll', onScroll, { passive:true });
+onScroll();
+
+// ---------- Back to top ----------
+const backToTop = document.getElementById('backToTop');
+const onScrollTop = () => {
+  if (window.scrollY > 560) backToTop.classList.add('visible');
+  else backToTop.classList.remove('visible');
+};
+window.addEventListener('scroll', onScrollTop, { passive:true });
+onScrollTop();
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top:0, behavior:'smooth' });
+});
+
+// ---------- Reveal on scroll ----------
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+revealEls.forEach(el => io.observe(el));
+
+// ---------- Animated counters ----------
+const counters = document.querySelectorAll('.count');
+const countIo = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = parseFloat(el.dataset.count);
+    const decimals = parseInt(el.dataset.decimal || '0', 10);
+    const duration = 1600;
+    const start = performance.now();
+    function tick(now){
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = target * eased;
+      el.textContent = decimals > 0 ? val.toFixed(decimals) : Math.round(val);
+      if (progress < 1) requestAnimationFrame(tick);
+      else el.textContent = decimals > 0 ? target.toFixed(decimals) : target;
+    }
+    requestAnimationFrame(tick);
+    countIo.unobserve(el);
+  });
+}, { threshold: 0.5 });
+counters.forEach(el => countIo.observe(el));
+
+// ---------- Testimonial slider ----------
+const slides = document.querySelectorAll('.testi-slide');
+const dots = document.querySelectorAll('.testi-dots button');
+let activeSlide = 0;
+function goToSlide(i){
+  slides[activeSlide].classList.remove('active');
+  dots[activeSlide].classList.remove('active');
+  activeSlide = i;
+  slides[activeSlide].classList.add('active');
+  dots[activeSlide].classList.add('active');
+  slides[activeSlide].querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+}
+dots.forEach((dot, i) => dot.addEventListener('click', () => goToSlide(i)));
+let testiTimer = setInterval(() => goToSlide((activeSlide + 1) % slides.length), 7000);
+
+// ---------- Contact form (demo) ----------
+function handleFormSubmit(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const original = btn.innerHTML;
+  btn.innerHTML = 'Sent — thank you';
+  e.target.reset();
+  setTimeout(() => { btn.innerHTML = original; }, 2600);
+  return false;
+}
+
+// ---------- Smooth anchor offset for fixed nav ----------
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e){
+    const id = this.getAttribute('href');
+    if (id.length < 2) return;
+    const target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    const y = target.getBoundingClientRect().top + window.pageYOffset - 84;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
